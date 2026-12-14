@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Web Congo | Sites internet, IA et publicités à Brazzaville</title>
+<meta name="description" content="Web Congo, agence digitale à Brazzaville : sites internet, automatisation IA, applications, consulting IA, publicités UGC."><meta property="og:title" content="Web Congo"><meta property="og:description" content="Web Congo, agence digitale à Brazzaville : sites internet, automatisation IA, applications, consulting IA, publicités UGC."><meta property="og:type" content="website">
+<meta name="theme-color" content="#06231a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><style>/* Concept : une page-récit sur fond vert forêt. Un globe 3D en hero relie Brazzaville au monde, l'or sert de fil conducteur. */
+:root {
+  --bg: #06231a;
+  --bg2: #0a3324;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(255, 255, 255, 0.09);
+  --line: rgba(243, 239, 227, 0.14);
+  --fg: #f3efe3;
+  --muted: #b5c7bc;
+  --gold: #f2b705;
+  --gold-ink: #f2b705;
+  --green: #19b36b;
+  --red: #e0483c;
+  --btn-bg: #f2b705;
+  --btn-fg: #06231a;
+  --field: rgba(255, 255, 255, 0.07);
+  --ok: #6fe3a8;
+  --err: #ff8a7f;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f6f3ea; --bg2: #ece7d7; --surface: #ffffff; --surface-strong: #fbf9f2;
+    --line: rgba(6, 35, 26, 0.15); --fg: #0b2a1f; --muted: #46594f; --gold-ink: #8a5f00;
+    --green: #0b7a49; --field: #ffffff; --ok: #0b7a49; --err: #b3261e;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #f6f3ea; --bg2: #ece7d7; --surface: #ffffff; --surface-strong: #fbf9f2;
+  --line: rgba(6, 35, 26, 0.15); --fg: #0b2a1f; --muted: #46594f; --gold-ink: #8a5f00;
+  --green: #0b7a49; --field: #ffffff; --ok: #0b7a49; --err: #b3261e;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: #04170f; z-index: 40; }
+img, svg, canvas { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Navigation (toujours sombre, posée sur le hero) */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(4, 23, 15, 0.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(243, 239, 227, 0.1); color: #f3efe3; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 0.55rem; }
+.brand i { width: 1.55rem; height: 1.55rem; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #7fe0ae, #0b6b3a 60%, #04170f); box-shadow: 0 0 0 2px rgba(242, 183, 5, 0.9) inset; display: inline-block; }
+.nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
+.nav ul a { text-decoration: none; color: rgba(243, 239, 227, 0.82); }
+.nav ul a:hover { color: #f2b705; }
+.nav .cta { display: inline-flex; }
+.burger { display: none; background: transparent; border: 1px solid rgba(243, 239, 227, 0.3); color: #f3efe3; border-radius: 10px; width: 2.6rem; height: 2.6rem; font-size: 1.1rem; cursor: pointer; }
+
+/* Boutons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--btn-bg); color: var(--btn-fg); font-weight: 700; font-family: var(--font-body); font-size: 0.98rem; padding: 0.85rem 1.35rem; border-radius: 999px; border: 0; text-decoration: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; min-height: 2.9rem; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(242, 183, 5, 0.32); }
+.btn.ghost { background: transparent; color: #f3efe3; border: 1.5px solid rgba(243, 239, 227, 0.45); }
+.btn.ghost:hover { box-shadow: none; border-color: #f2b705; color: #f2b705; }
+.btn.sm { padding: 0.55rem 1rem; min-height: 2.4rem; font-size: 0.9rem; }
+
+/* Hero (toujours sombre) */
+.hero { position: relative; overflow: hidden; color: #f3efe3; background: radial-gradient(120% 90% at 78% 40%, #0d5a3d 0%, #06291d 46%, #031610 100%); isolation: isolate; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
+.hero .wrap { position: relative; padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(4rem, 8vw, 7rem); }
+.hero-copy { max-width: 36rem; }
+.eyebrow { font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #f2b705; display: inline-flex; align-items: center; gap: 0.6rem; }
+.eyebrow::before { content: ""; width: 1.8rem; height: 2px; background: #f2b705; display: inline-block; }
+.hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.7rem); font-weight: 800; margin-top: 1.1rem; }
+.hero h1 em { font-style: normal; color: #f2b705; }
+.hero p.lead { color: rgba(243, 239, 227, 0.86); font-size: clamp(1.02rem, 1.7vw, 1.2rem); margin-top: 1.3rem; max-width: 33rem; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+.hero .note { margin-top: 1.1rem; font-size: 0.86rem; color: rgba(243, 239, 227, 0.68); }
+.mk { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #06231a; background: #f2b705; padding: 0.22rem 0.55rem; border-radius: 6px; opacity: 0; transition: opacity 0.4s ease; white-space: nowrap; }
+
+.marquee { background: #f2b705; color: #06231a; overflow: hidden; border-block: 1px solid rgba(6, 35, 26, 0.25); }
+.marquee .track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+.marquee span { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; padding: 0.75rem 1.6rem; white-space: nowrap; }
+.marquee span::after { content: "\2726"; margin-left: 3.2rem; opacity: 0.55; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Sections */
+section.s { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.s-head { max-width: 40rem; margin-bottom: 2.6rem; }
+.s-head .eyebrow { color: var(--gold-ink); }
+.s-head .eyebrow::before { background: var(--gold-ink); }
+.s-head h2 { font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 800; margin-top: 0.9rem; }
+.s-head p { color: var(--muted); margin-top: 1rem; font-size: 1.05rem; }
+.alt { background: var(--bg2); }
+
+.bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 1.6rem; display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; transform-style: preserve-3d; transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease; will-change: transform; }
+.card:hover { border-color: rgba(242, 183, 5, 0.65); background: var(--surface-strong); }
+.card .ic { width: 3rem; height: 3rem; border-radius: 14px; display: grid; place-items: center; background: rgba(242, 183, 5, 0.14); color: var(--gold-ink); }
+.card .ic svg { width: 1.6rem; height: 1.6rem; }
+.card h3 { font-size: 1.4rem; font-weight: 800; }
+.card p { color: var(--muted); font-size: 0.97rem; }
+.card .ex { font-size: 0.9rem; color: var(--fg); border-top: 1px dashed var(--line); padding-top: 0.85rem; margin-top: auto; }
+.card .ex b { color: var(--gold-ink); font-weight: 700; }
+.c-3 { grid-column: span 3; } .c-2 { grid-column: span 2; }
+.card.accent { background: linear-gradient(150deg, #0d5a3d, #06291d); border-color: rgba(242, 183, 5, 0.5); color: #f3efe3; justify-content: center; }
+.card.accent p { color: rgba(243, 239, 227, 0.82); }
+.card.accent .ic { background: rgba(242, 183, 5, 0.2); color: #f2b705; }
+
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: st; list-style: none; padding: 0; margin: 0; }
+.steps li { position: relative; padding: 1.4rem 1.2rem 1.3rem; border-top: 3px solid var(--gold); background: var(--surface); border-radius: 0 0 16px 16px; min-width: 0; }
+.steps li::before { counter-increment: st; content: "Étape " counter(st); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-ink); }
+.steps h3 { font-size: 1.2rem; margin: 0.45rem 0; font-weight: 800; }
+.steps p { color: var(--muted); font-size: 0.94rem; }
+
+.work { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.4rem; align-items: stretch; }
+.work .shot { border-radius: 22px; min-height: 16rem; background: radial-gradient(90% 90% at 25% 15%, #19b36b 0%, #0b6b3a 42%, #04170f 100%); position: relative; overflow: hidden; display: grid; place-items: center; color: #f3efe3; border: 1px solid rgba(242, 183, 5, 0.45); }
+.work .shot .ph { width: 9.2rem; aspect-ratio: 9 / 18; border-radius: 1.6rem; border: 3px solid rgba(243, 239, 227, 0.9); background: linear-gradient(180deg, #0a3324, #04170f); position: relative; transform: rotate(-6deg); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.8rem; text-align: center; }
+.work .shot .ph b { font-family: var(--font-display); font-size: 1.05rem; line-height: 1.1; }
+.work .shot .ph i { width: 3rem; height: 3rem; border-radius: 50%; background: var(--red); display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 1.6rem; }
+.work .txt { display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; }
+.work .txt h3 { font-size: 1.8rem; font-weight: 800; }
+.work .txt p { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+.tags li { font-size: 0.8rem; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.75rem; color: var(--fg); }
+
+.why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem; list-style: none; padding: 0; margin: 0; }
+.why li { border-left: 3px solid var(--gold); padding-left: 1rem; min-width: 0; }
+.why h3 { font-size: 1.12rem; font-weight: 800; }
+.why p { color: var(--muted); font-size: 0.94rem; margin-top: 0.4rem; }
+
+/* Réservation */
+.book { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.6rem, 4vw, 3.2rem); align-items: start; }
+.book .info p { color: var(--muted); margin-top: 1rem; }
+.book .facts { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 0.7rem; }
+.book .facts li { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.97rem; }
+.book .facts svg { flex: none; width: 1.3rem; height: 1.3rem; color: var(--gold-ink); margin-top: 0.15rem; }
+form.resa { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: clamp(1.2rem, 3vw, 1.9rem); display: grid; gap: 1rem; min-width: 0; }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+label, legend { font-size: 0.85rem; font-weight: 600; color: var(--fg); display: grid; gap: 0.4rem; padding: 0; }
+input, select, textarea { font: inherit; font-weight: 400; color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 0.75rem 0.9rem; width: 100%; min-width: 0; min-height: 2.9rem; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
+select option { color: #0b2a1f; background: #ffffff; }
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 0.5rem; }
+.slots { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.slot { font: inherit; font-weight: 600; font-size: 0.92rem; color: var(--fg); background: var(--field); border: 1px solid var(--line); border-radius: 10px; padding: 0.5rem 0.95rem; cursor: pointer; min-height: 2.5rem; }
+.slot[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #06231a; }
+.slot:disabled { opacity: 0.4; cursor: not-allowed; text-decoration: line-through; }
+.hint { font-size: 0.85rem; color: var(--muted); }
+.err { color: var(--err); font-size: 0.88rem; font-weight: 600; }
+.out { border-radius: 14px; padding: 1rem 1.1rem; border: 1px solid var(--line); background: var(--surface-strong); display: grid; gap: 0.7rem; }
+.out.ok { border-color: var(--ok); }
+.out strong { color: var(--ok); }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.cc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.2rem; display: grid; gap: 0.35rem; min-width: 0; }
+.cc small { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-ink); font-weight: 700; }
+.cc .v { font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.cc .acts { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.4rem; }
+.mini { font: inherit; font-size: 0.82rem; font-weight: 600; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem 0.65rem; cursor: pointer; text-decoration: none; }
+.mini:hover { border-color: var(--gold); color: var(--gold-ink); }
+footer { padding-block: 2.2rem calc(2.2rem + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; }
+
+.js .rv { transform: translateY(18px); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js .rv.in { transform: none; }
+
+@media (max-width: 980px) {
+  .c-3, .c-2 { grid-column: span 3; }
+  .steps, .why, .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book, .work { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .nav ul { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: rgba(4, 23, 15, 0.97); padding: 0.6rem max(16px, env(safe-area-inset-left, 0px)) 1rem; border-bottom: 1px solid rgba(243, 239, 227, 0.12); }
+  .nav[data-open="true"] ul { display: flex; }
+  .nav ul a { display: block; padding: 0.8rem 0; font-size: 1.05rem; border-bottom: 1px solid rgba(243, 239, 227, 0.08); }
+  .burger { display: inline-grid; place-items: center; }
+  .nav .cta { display: none; }
+  .hero .wrap { padding-bottom: 21rem; }
+  .c-3, .c-2 { grid-column: span 6; }
+  .steps, .why, .contact, .row2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee .track { animation: none; }
+  .js .rv { transform: none; transition: none; }
+  .card, .btn { transition: none; }
+}
+</style></head><body><header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>Web Congo</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">&#9776;</button>
+    <ul id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#projet">Projet</a></li>
+      <li><a href="#reserver">Réserver</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn sm cta" href="#reserver">Réserver un appel</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <span class="mk" id="mk">Brazzaville</span>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Agence digitale · Brazzaville, Congo</span>
+      <h1>Votre présence en ligne, <em>pensée pour grandir.</em></h1>
+      <p class="lead">Web Congo crée des sites internet, des applications et des automatisations IA, et produit vos publicités. Une seule équipe, un seul interlocuteur, du premier échange jusqu'à la mise en ligne.</p>
+      <div class="actions">
+        <a class="btn" href="#reserver">Réserver un appel</a>
+        <a class="btn ghost" href="#services">Voir nos services</a>
+      </div>
+      <p class="note">Réponse sur WhatsApp : +242 056 322 047</p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="s" id="services">
+  <div class="wrap">
+    <div class="s-head rv">
+      <span class="eyebrow">Nos services</span>
+      <h2>Cinq façons de faire avancer votre activité</h2>
+      <p>Chaque service peut être pris seul ou combiné aux autres. Dites-nous votre objectif, nous choisissons les bons outils.</p>
+    </div>
+    <div class="bento">
+      <article class="card c-3 rv tilt">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8M12 18v3"/></svg></div>
+        <h3>Création de sites internet</h3>
+        <p>Sites vitrines, pages de présentation, boutiques simples. Rapides sur téléphone, faciles à trouver sur Google, modifiables sans vous compliquer la vie.</p>
+        <p class="ex"><b>Exemple :</b> le site d'un restaurant avec son menu, sa carte et un bouton WhatsApp.</p>
+      </article>
+      <article class="card c-3 rv tilt">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+        <h3>Automatisation IA</h3>
+        <p>Nous confions les tâches répétitives à des outils qui travaillent à votre place : réponses aux clients, tri des messages, rappels, rapports.</p>
+        <p class="ex"><b>Exemple :</b> une demande reçue sur WhatsApp qui remplit automatiquement votre tableau de suivi.</p>
+      </article>
+      <article class="card c-2 rv tilt">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Développement d'applications</h3>
+        <p>Des applications mobiles et web adaptées à votre métier, du prototype jusqu'à la version utilisable.</p>
+      </article>
+      <article class="card c-2 rv tilt">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-4 10.5V16h8v-2.5A6 6 0 0 0 12 3z"/><path d="M9 20h6M10 23h4" transform="translate(0 -2)"/></svg></div>
+        <h3>Consulting IA</h3>
+        <p>Nous analysons votre activité et vous disons où l'intelligence artificielle vous fait gagner du temps, sans jargon.</p>
+      </article>
+      <article class="card c-2 rv tilt">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
+        <h3>Publicités UGC et classiques</h3>
+        <p>Vidéos au style « avis client » pour les réseaux sociaux, et visuels publicitaires classiques pour vos campagnes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="methode">
+  <div class="wrap">
+    <div class="s-head rv">
+      <span class="eyebrow">Notre méthode</span>
+      <h2>Quatre étapes, aucune surprise</h2>
+    </div>
+    <ol class="steps">
+      <li class="rv"><h3>Écoute</h3><p>Nous parlons de votre activité, de vos clients et de ce que vous voulez obtenir.</p></li>
+      <li class="rv"><h3>Proposition</h3><p>Vous recevez une proposition claire : ce qui sera fait, le délai et le prix.</p></li>
+      <li class="rv"><h3>Création</h3><p>Nous construisons et vous montrons l'avancée. Vous demandez les ajustements.</p></li>
+      <li class="rv"><h3>Lancement et suivi</h3><p>Mise en ligne, remise de vos accès, puis accompagnement après le lancement.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s" id="projet">
+  <div class="wrap">
+    <div class="s-head rv">
+      <span class="eyebrow">Projet à la une</span>
+      <h2>Santé Urgente</h2>
+    </div>
+    <div class="work rv">
+      <div class="shot" aria-hidden="true"><div class="ph"><i>+</i><b>Santé<br>Urgente</b></div></div>
+      <div class="txt">
+        <h3>Une application pensée pour les urgences de santé</h3>
+        <p>Santé Urgente est une application créée par le fondateur de Web Congo, pour le Congo et pour des utilisateurs à l'international. Elle montre notre façon de travailler : partir d'un besoin réel, construire simple, et améliorer.</p>
+        <ul class="tags"><li>Application</li><li>Congo et international</li><li>Conçue par Web Congo</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt">
+  <div class="wrap">
+    <div class="s-head rv">
+      <span class="eyebrow">Pourquoi Web Congo</span>
+      <h2>Ce que vous gardez avec nous</h2>
+    </div>
+    <ul class="why">
+      <li class="rv"><h3>Des sites légers et rapides</h3><p>Ils s'ouvrent vite, même avec une connexion moyenne.</p></li>
+      <li class="rv"><h3>Tout à votre nom</h3><p>Nom de domaine et hébergement sont enregistrés à votre nom. Le site vous appartient.</p></li>
+      <li class="rv"><h3>Un seul interlocuteur</h3><p>Vous parlez directement à la personne qui construit votre projet.</p></li>
+      <li class="rv"><h3>Une IA validée par un humain</h3><p>L'IA accélère le travail. Chaque livrable est relu avant de vous être remis.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s" id="reserver">
+  <div class="wrap book">
+    <div class="info rv">
+      <div class="s-head" style="margin-bottom:0">
+        <span class="eyebrow">Réservation</span>
+        <h2>Réservez un appel de découverte</h2>
+      </div>
+      <p>Choisissez un jour et une heure. Nous vous confirmons le rendez-vous rapidement, par WhatsApp ou par e-mail.</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="hoursTxt">Du lundi au samedi, créneaux d'une heure, heure de Brazzaville.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg><span>Vous expliquez votre besoin, nous répondons par des pistes concrètes.</span></li>
+      </ul>
+    </div>
+    <form class="resa rv" id="resa" novalidate>
+      <div class="row2">
+        <label>Nom complet<input id="f-nom" name="nom" autocomplete="name" required placeholder="Votre nom"></label>
+        <label>Téléphone ou WhatsApp<input id="f-tel" name="tel" autocomplete="tel" inputmode="tel" required placeholder="+242 ..."></label>
+      </div>
+      <label>E-mail (facultatif)<input id="f-mail" name="mail" type="email" autocomplete="email" placeholder="vous@exemple.com"></label>
+      <label>Service concerné
+        <select id="f-service" name="service">
+          <option>Création de site internet</option>
+          <option>Automatisation IA</option>
+          <option>Développement d'application</option>
+          <option>Consulting IA</option>
+          <option>Publicité UGC ou classique</option>
+          <option>Je ne sais pas encore</option>
+        </select>
+      </label>
+      <label>Jour<input id="f-date" name="date" type="date" required></label>
+      <fieldset>
+        <legend>Heure (Brazzaville)</legend>
+        <div class="slots" id="slots" role="group" aria-label="Créneaux disponibles"></div>
+        <span class="hint" id="slotHint">Choisissez d'abord un jour.</span>
+      </fieldset>
+      <label>Votre projet en quelques mots<textarea id="f-msg" name="msg" rows="3" placeholder="Ex. : un site pour ma boutique de vêtements"></textarea></label>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn" type="submit" id="send">Envoyer ma demande</button>
+      <div class="out" id="out" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section class="s alt" id="contact">
+  <div class="wrap">
+    <div class="s-head rv">
+      <span class="eyebrow">Contact</span>
+      <h2>Parlons de votre projet</h2>
+    </div>
+    <div class="contact">
+      <div class="cc rv"><small>Téléphone</small><span class="v" id="v-tel"></span><div class="acts"><button class="mini" data-copy="tel">Copier</button></div></div>
+      <div class="cc rv"><small>WhatsApp</small><span class="v" id="v-wa"></span><div class="acts"><a class="mini" id="a-wa" href="#">Ouvrir</a><button class="mini" data-copy="wa">Copier</button></div></div>
+      <div class="cc rv"><small>E-mail</small><span class="v" id="v-mail"></span><div class="acts"><button class="mini" data-copy="mail">Copier</button></div></div>
+      <div class="cc rv"><small>Gmail</small><span class="v" id="v-gmail"></span><div class="acts"><button class="mini" data-copy="gmail">Copier</button></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Web Congo · Brazzaville, République du Congo</span>
+    <span>Fondateur : Remercie MAMPASSI</span>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>(function () {
+  'use strict';
+  /* ====== RÉGLAGES À MODIFIER ====== */
+  var CONFIG = {
+    whatsapp: '242056322047',
+    phoneDisplay: '+242 064 248 489',
+    whatsappDisplay: '+242 056 322 047',
+    email: 'webcongo@proton.me',
+    gmail: 'mampassiremercie9@gmail.com',
+    bookingEndpoint: '',            // URL du script Google Apps Script (voir le guide)
+    slots: ['09:00', '10:00', '11:00', '14:00', '15:00', '16:00'],
+    closedDays: [0]                 // 0 = dimanche
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ----- textes de contact ----- */
+  var phoneTel = CONFIG.phoneDisplay, vals = { tel: CONFIG.phoneDisplay, wa: CONFIG.whatsappDisplay, mail: CONFIG.email, gmail: CONFIG.gmail };
+  $('v-tel').textContent = vals.tel; $('v-wa').textContent = vals.wa;
+  $('v-mail').textContent = vals.mail; $('v-gmail').textContent = vals.gmail;
+  $('a-wa').href = 'https://wa.me/' + CONFIG.whatsapp;
+  $('yr').textContent = new Date().getFullYear();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+    b.addEventListener('click', function () {
+      var t = vals[b.getAttribute('data-copy')], old = b.textContent;
+      function done() { b.textContent = 'Copié'; setTimeout(function () { b.textContent = old; }, 1400); }
+      try { navigator.clipboard.writeText(t).then(done, fallback); } catch (e) { fallback(); }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(b.closest('.cc').querySelector('.v'));
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r); done();
+      }
+    });
+  });
+
+  /* ----- bandeau défilant ----- */
+  var names = ['Sites internet', 'Automatisation IA', 'Applications', 'Consulting IA', 'Publicités UGC', 'Publicités classiques'];
+  var h = ''; for (var k = 0; k < 4; k++) names.forEach(function (n) { h += '<span>' + n + '</span>'; });
+  $('track').innerHTML = h;
+
+  /* ----- menu mobile ----- */
+  var nav = $('nav');
+  $('burger').addEventListener('click', function () {
+    var o = nav.getAttribute('data-open') === 'true';
+    nav.setAttribute('data-open', String(!o)); $('burger').setAttribute('aria-expanded', String(!o));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#menu a'), function (a) {
+    a.addEventListener('click', function () { nav.setAttribute('data-open', 'false'); $('burger').setAttribute('aria-expanded', 'false'); });
+  });
+
+  /* ----- apparition au scroll (transform seulement) ----- */
+  var rvs = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    Array.prototype.forEach.call(rvs, function (el) { io.observe(el); });
+  } else { Array.prototype.forEach.call(rvs, function (el) { el.classList.add('in'); }); }
+
+  /* ----- inclinaison 3D des cartes ----- */
+  if (!reduce && window.matchMedia && matchMedia('(hover:hover)').matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('.tilt'), function (c) {
+      c.addEventListener('mousemove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transform = 'perspective(800px) rotateY(' + (x * 8).toFixed(2) + 'deg) rotateX(' + (-y * 8).toFixed(2) + 'deg) translateY(-3px)';
+      });
+      c.addEventListener('mouseleave', function () { c.style.transform = ''; });
+    });
+  }
+
+  /* ====== SCÈNE 3D ====== */
+  (function scene() {
+    var cv = $('scene'), hero = $('hero'), mk = $('mk');
+    if (typeof THREE === 'undefined') { return; }
+    var R;
+    try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { return; }
+    R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    var S = new THREE.Scene(), C = new THREE.PerspectiveCamera(45, 1, 0.1, 100); C.position.z = 7;
+    var G = new THREE.Group(); S.add(G);
+    var GOLD = 0xf2b705, GREEN = 0x19b36b;
+    function ll(lat, lon, r) {
+      var p = (90 - lat) * Math.PI / 180, t = (lon + 180) * Math.PI / 180;
+      return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t));
+    }
+    G.add(new THREE.Mesh(new THREE.SphereGeometry(1.97, 48, 48), new THREE.MeshBasicMaterial({ color: 0x04170f })));
+    var N = 1600, pos = new Float32Array(N * 3), ga = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) {
+      var y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = ga * i;
+      pos[i * 3] = Math.cos(th) * rr * 2; pos[i * 3 + 1] = y * 2; pos[i * 3 + 2] = Math.sin(th) * rr * 2;
+    }
+    var pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    G.add(new THREE.Points(pg, new THREE.PointsMaterial({ color: 0x7fe0ae, size: 0.028 })));
+    G.add(new THREE.Mesh(new THREE.SphereGeometry(2.35, 32, 32), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.07, side: THREE.BackSide })));
+    var shell = new THREE.Mesh(new THREE.IcosahedronGeometry(2.18, 2), new THREE.MeshBasicMaterial({ color: GOLD, wireframe: true, transparent: true, opacity: 0.12 }));
+    G.add(shell);
+    var bz = ll(-4.26, 15.28, 2.02), nodes = [bz];
+    for (var n = 0; n < 70; n++) nodes.push(ll(Math.asin(Math.random() * 1.6 - 0.8) * 180 / Math.PI, Math.random() * 360 - 180, 2.02));
+    for (var a = 0; a < 38; a++) {
+      var A = a < 14 ? bz : nodes[1 + Math.floor(Math.random() * 70)], B = nodes[1 + Math.floor(Math.random() * 70)];
+      var mid = A.clone().add(B).multiplyScalar(0.5); mid.setLength(2.0 + A.distanceTo(B) * 0.35);
+      var pts = new THREE.QuadraticBezierCurve3(A, mid, B).getPoints(36);
+      G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: a < 14 ? GOLD : GREEN, transparent: true, opacity: a < 14 ? 0.7 : 0.38 })));
+    }
+    var ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.012, 8, 160), new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.55 }));
+    ring1.rotation.x = 1.25; ring1.rotation.y = 0.3; S.add(ring1);
+    var ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.01, 8, 160), new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.45 }));
+    ring2.rotation.x = 1.9; ring2.rotation.y = -0.5; S.add(ring2);
+    var orb = [];
+    for (var o = 0; o < 6; o++) {
+      var m = new THREE.Mesh(new THREE.OctahedronGeometry(0.09), new THREE.MeshBasicMaterial({ color: GOLD }));
+      S.add(m); orb.push({ m: m, r: 2.9 + (o % 2) * 0.35, s: 0.25 + o * 0.05, p: o * 1.05, t: 0.4 + o * 0.35 });
+    }
+    var dot = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 16), new THREE.MeshBasicMaterial({ color: GOLD })); dot.position.copy(bz); G.add(dot);
+    var halo = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.13, 32), new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
+    halo.position.copy(bz.clone().multiplyScalar(1.01)); halo.lookAt(bz.clone().multiplyScalar(3)); G.add(halo);
+
+    var mx = 0, my = 0, vis = true, W = 0, H = 0, mobile = false;
+    function size() {
+      W = hero.clientWidth; H = hero.clientHeight; R.setSize(W, H, false); C.aspect = W / H; C.updateProjectionMatrix();
+      mobile = W < 761;
+      G.position.set(mobile ? 0 : 2.8, mobile ? -1.9 : 0, 0);
+      var sc = mobile ? 0.62 : 0.95; G.scale.setScalar(sc);
+    }
+    size(); window.addEventListener('resize', size);
+    window.addEventListener('pointermove', function (e) { mx = (e.clientX / innerWidth - 0.5); my = (e.clientY / innerHeight - 0.5); }, { passive: true });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && !reduce) loop(); }, { threshold: 0 }).observe(hero);
+    var v = new THREE.Vector3(), t0 = performance.now(), running = false;
+    G.rotation.y = -(15.28 + 90) * Math.PI / 180 + 0.2; G.rotation.x = 0.25;
+    function frame(now) {
+      var t = (now - t0) / 1000;
+      if (!reduce) { G.rotation.y += 0.0016; }
+      var sy = Math.min(scrollY / (H || 1), 1);
+      G.rotation.x = 0.25 + my * 0.25 + sy * 0.4;
+      S.rotation.y = mx * 0.25;
+      shell.rotation.y = t * 0.05; ring1.rotation.z = t * 0.12; ring2.rotation.z = -t * 0.09;
+      orb.forEach(function (q) { var a = t * q.s + q.p; q.m.position.set(Math.cos(a) * q.r, Math.sin(a * 0.8) * q.t, Math.sin(a) * q.r); q.m.rotation.y = t; });
+      var pu = 1 + 0.5 * Math.sin(t * 2.4); halo.scale.setScalar(1 + pu * 0.6); halo.material.opacity = 0.85 - pu * 0.4;
+      R.render(S, C);
+      v.copy(bz); G.localToWorld(v); var facing = v.z > 0.4; v.project(C);
+      mk.style.opacity = facing ? 1 : 0;
+      mk.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * W + 12).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * H - 10).toFixed(1) + 'px)';
+    }
+    function loop() { if (running) return; running = true; (function step(now) { if (!vis) { running = false; return; } frame(now); requestAnimationFrame(step); })(performance.now()); }
+    if (reduce) frame(performance.now()); else loop();
+    hero.classList.add('gl');
+  })();
+
+  /* ====== RÉSERVATION ====== */
+  var elDate = $('f-date'), elSlots = $('slots'), hint = $('slotHint'), errEl = $('err'), out = $('out'), chosen = '';
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  var today = new Date(); elDate.min = iso(today);
+  function showErr(m) { errEl.textContent = m; errEl.hidden = !m; }
+  function slotsFor(dateStr, taken) {
+    elSlots.innerHTML = ''; chosen = '';
+    var d = new Date(dateStr + 'T12:00:00');
+    if (isNaN(d) || CONFIG.closedDays.indexOf(d.getDay()) > -1) { hint.textContent = 'Ce jour est fermé. Choisissez un autre jour.'; return; }
+    hint.textContent = 'Touchez une heure pour la choisir.';
+    var now = new Date(), same = dateStr === iso(now);
+    CONFIG.slots.forEach(function (s) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = s; b.setAttribute('aria-pressed', 'false');
+      var hh = parseInt(s, 10), past = same && hh <= now.getHours();
+      if ((taken || []).indexOf(s) > -1 || past) b.disabled = true;
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(elSlots.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); chosen = s; showErr('');
+      });
+      elSlots.appendChild(b);
+    });
+  }
+  elDate.addEventListener('change', function () {
+    var ds = elDate.value; if (!ds) return;
+    slotsFor(ds, []);
+    if (CONFIG.bookingEndpoint) {
+      try {
+        fetch(CONFIG.bookingEndpoint + '?date=' + encodeURIComponent(ds)).then(function (r) { return r.json(); })
+          .then(function (j) { if (elDate.value === ds) slotsFor(ds, j.taken || []); }).catch(function () {});
+      } catch (e) {}
+    }
+  });
+  function waLink(d) {
+    var t = 'Bonjour Web Congo, je souhaite réserver un appel.\n' +
+      'Nom : ' + d.nom + '\nTéléphone : ' + d.tel + (d.mail ? '\nE-mail : ' + d.mail : '') +
+      '\nService : ' + d.service + '\nJour : ' + d.date + ' à ' + d.heure + ' (heure de Brazzaville)' +
+      (d.msg ? '\nProjet : ' + d.msg : '');
+    return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
+  }
+  function result(ok, d, extra) {
+    out.hidden = false; out.className = 'out' + (ok ? ' ok' : '');
+    out.innerHTML = '';
+    var s = document.createElement('p');
+    s.innerHTML = ok ? '<strong>Demande enregistrée.</strong> ' : '';
+    s.appendChild(document.createTextNode(extra));
+    out.appendChild(s);
+    var a = document.createElement('a'); a.className = 'btn'; a.href = waLink(d); a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = ok ? 'Confirmer aussi sur WhatsApp' : 'Envoyer sur WhatsApp'; out.appendChild(a);
+    out.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+  }
+  $('resa').addEventListener('submit', function (e) {
+    e.preventDefault(); showErr('');
+    var d = { nom: $('f-nom').value.trim(), tel: $('f-tel').value.trim(), mail: $('f-mail').value.trim(), service: $('f-service').value, date: elDate.value, heure: chosen, msg: $('f-msg').value.trim() };
+    if (!d.nom) return showErr('Indiquez votre nom.');
+    if (d.tel.replace(/\D/g, '').length < 8) return showErr('Indiquez un numéro de téléphone valide.');
+    if (d.mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.mail)) return showErr("L'adresse e-mail ne semble pas correcte.");
+    if (!d.date) return showErr('Choisissez un jour.');
+    if (!d.heure) return showErr('Choisissez une heure.');
+    var btn = $('send'); btn.disabled = true;
+    if (!CONFIG.bookingEndpoint) { btn.disabled = false; return result(false, d, 'Dernière étape : envoyez votre demande par WhatsApp, elle arrive déjà rédigée.'); }
+    fetch(CONFIG.bookingEndpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        btn.disabled = false;
+        if (j && j.ok) result(true, d, 'Nous vous confirmons le rendez-vous très vite.');
+        else if (j && j.error === 'taken') { showErr('Ce créneau vient d’être pris. Choisissez-en un autre.'); slotsFor(d.date, [d.heure]); }
+        else result(false, d, "L'envoi automatique a échoué. Envoyez votre demande par WhatsApp.");
+      })
+      .catch(function () { btn.disabled = false; result(false, d, "L'envoi automatique a échoué. Envoyez votre demande par WhatsApp."); });
+  });
+})();
+</script></body></html>
